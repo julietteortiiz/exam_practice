@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Pareto.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">default</a> &gt; <span class="el_source">Pareto.java</span></div><h1>Pareto.java</h1><pre class="source lang-java linenums">import java.util.ArrayList;
+
+<span class="fc" id="L3">public class Pareto {</span>
+
+    public static int[] front(boolean[][] covered){
+
+
+<span class="fc" id="L8">        ArrayList&lt;Integer&gt; track = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L9">        int numTests = covered.length;</span>
+<span class="fc" id="L10">        int tot = numTests;</span>
+<span class="fc bfc" id="L11" title="All 2 branches covered.">        for (int index = 0; index &lt; numTests; index++){</span>
+<span class="fc" id="L12">            track.add(1);</span>
+        }
+
+        //For each test, see if there is a test that dominates it,
+        //if yes, remove from result
+<span class="fc bfc" id="L17" title="All 2 branches covered.">        for (int i = 0; i &lt; numTests; i++){</span>
+<span class="fc" id="L18">            boolean[] curr = covered[i];</span>
+<span class="fc" id="L19">            int numBranches = curr.length;</span>
+<span class="fc" id="L20">            boolean removed = false;</span>
+
+
+<span class="fc bfc" id="L23" title="All 2 branches covered.">            for (int j = 0; j &lt; numTests; j++){</span>
+<span class="fc bfc" id="L24" title="All 4 branches covered.">                if (i == j || track.get(j) == -1){</span>
+<span class="fc" id="L25">                    continue;</span>
+                }
+<span class="pc bpc" id="L27" title="1 of 2 branches missed.">                if (removed == true){</span>
+<span class="nc" id="L28">                    continue;</span>
+                }
+<span class="fc" id="L30">                boolean[] other = covered[j];</span>
+<span class="fc" id="L31">                int extraBranches = 0;</span>
+<span class="fc" id="L32">                boolean covers = true;</span>
+
+                //compare each branch for current and other test
+<span class="fc bfc" id="L35" title="All 2 branches covered.">                for (int b = 0; b &lt; numBranches; b++){</span>
+                    //First: They both cover a branch
+<span class="fc bfc" id="L37" title="All 4 branches covered.">                    if (curr[b] == true &amp;&amp; other[b] == false){</span>
+<span class="fc" id="L38">                        covers = false;</span>
+                    } 
+<span class="pc bpc" id="L40" title="1 of 4 branches missed.">                    if (curr[b] == false &amp;&amp; other[b] == true){</span>
+<span class="fc" id="L41">                        extraBranches += 1;</span>
+                    }
+                }
+
+                //check if test dominates
+<span class="fc bfc" id="L46" title="All 4 branches covered.">                if (extraBranches &gt; 0 &amp;&amp; covers == true){</span>
+<span class="fc" id="L47">                    track.set(i, -1);</span>
+<span class="fc" id="L48">                    tot -= 1;</span>
+<span class="fc" id="L49">                    removed = true;</span>
+                }
+
+            }
+        }
+
+<span class="fc" id="L55">        int[] result = new int[tot];</span>
+<span class="fc" id="L56">        int a = 0;</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        for (int w = 0; w &lt; numTests; w++){</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">            if (track.get(w) == 1){</span>
+<span class="fc" id="L59">                result[a] = w;</span>
+<span class="fc" id="L60">                a += 1;</span>
+            }
+            
+        }
+
+<span class="fc" id="L65">        return result;</span>
+
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
